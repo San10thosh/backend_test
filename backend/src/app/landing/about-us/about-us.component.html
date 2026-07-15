@@ -1,0 +1,374 @@
+<!-- NAVBAR SECTION -->
+<nav class="navbar" [class.nav-hidden]="isHidden">
+    <div class="navbar-logo" (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" style="cursor: pointer;">
+        <img class="navbar-logo-img" src="assets/logo_dark.png" alt="XpressInspect">
+    </div>
+
+    <div class="hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    <ul class="nav-links" [ngClass]="{'active': isMenuOpen}">
+        <li>
+            <a (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" class="nav-item">Home</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(1, 'top'); isMenuOpen = false" class="nav-item">Product</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(2, 'top'); isMenuOpen = false" class="nav-item">Pricing</a>
+        </li>
+        <li class="mobile-actions">
+            <button class="btn btn-login" (click)="router.navigate(['/login']); isMenuOpen = false">Log In</button>
+        </li>
+    </ul>
+    <div class="nav-actions desktop-actions">
+        <button class="btn btn-login" (click)="router.navigate(['/login'])">Log In</button>
+    </div>
+</nav>
+
+<!-- ABOUT US CONTAINER -->
+<div class="about-page-wrapper">
+    
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+        <div class="about-hero-container">
+            <div class="about-hero-left" [appFadeIn]="0">
+                <span class="section-eyebrow">ABOUT XPRESSINSPECT</span>
+                <h1 class="about-hero-title">
+                    Building Confidence in Every Inspection.
+                </h1>
+                <p class="about-hero-subtitle">
+                    At XpressInspect, we're helping inspection organizations modernize their operations through secure, connected, and scalable inspection management solutions.
+                </p>
+            </div>
+            
+            <div class="about-hero-right">
+                <div class="about-hero-glow-card">
+                    <!-- Item 1 -->
+                    <div class="glow-card-item">
+                        <div class="item-icon-wrapper theme-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <div class="item-text">
+                            <h3>Enterprise Secure</h3>
+                            <p>Advanced data protection</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="glow-card-item">
+                        <div class="item-icon-wrapper theme-orange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                        </div>
+                        <div class="item-text">
+                            <h3>Fully Connected</h3>
+                            <p>Unified platform workflows</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="glow-card-item">
+                        <div class="item-icon-wrapper theme-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <div class="item-text">
+                            <h3>Scalable Infrastructure</h3>
+                            <p>Built for growth</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PURPOSE, VISION, COMMITMENT SECTION -->
+    <section class="pvc-section">
+        <div class="pvc-container">
+            <div class="pvc-grid">
+                <!-- Card 1: Our Purpose -->
+                <div class="pvc-card" [appFadeIn]="100">
+                    <div class="pvc-icon-circle theme-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <circle cx="12" cy="12" r="6"></circle>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                    </div>
+                    <h2 class="pvc-card-title">Our Purpose</h2>
+                    <p class="pvc-card-desc">
+                        Modernizing inspection operations through a secure, connected, and scalable platform.
+                    </p>
+                </div>
+
+                <!-- Card 2: Our Vision -->
+                <div class="pvc-card" [appFadeIn]="200">
+                    <div class="pvc-icon-circle theme-orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h2 class="pvc-card-title">Our Vision</h2>
+                    <p class="pvc-card-desc">
+                        To become the trusted digital infrastructure powering inspection organizations worldwide.
+                    </p>
+                </div>
+
+                <!-- Card 3: Our Commitment (Solid Blue Gradient) -->
+                <div class="pvc-card commitment-card" [appFadeIn]="300">
+                    <div class="pvc-icon-circle theme-white">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="pvc-card-title text-white">Our Commitment</h2>
+                    <p class="pvc-card-desc text-white">
+                        Deliver reliable, intuitive, and secure solutions that help organizations improve efficiency, maintain compliance, and build confidence in every inspection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES SECTION -->
+    <section class="values-section">
+        <div class="values-container">
+            <h2 class="section-title text-center" [appFadeIn]="0">The Values We Live By</h2>
+            <p class="section-subtitle text-center" [appFadeIn]="100">
+                Our culture is defined by these four pillars, guiding every product decision and client interaction.
+            </p>
+
+            <div class="values-grid">
+                <!-- Value 1: Trust -->
+                <div class="value-card" [appFadeIn]="100">
+                    <div class="value-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>Trust</h3>
+                    <span class="value-tag">SECURE BY DESIGN</span>
+                </div>
+
+                <!-- Value 2: Innovation -->
+                <div class="value-card" [appFadeIn]="200">
+                    <div class="value-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Innovation</h3>
+                    <span class="value-tag">SIMPLIFYING WORKFLOWS</span>
+                </div>
+
+                <!-- Value 3: Customer First -->
+                <div class="value-card" [appFadeIn]="300">
+                    <div class="value-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h3>Customer First</h3>
+                    <span class="value-tag">BUILT AROUND USERS</span>
+                </div>
+
+                <!-- Value 4: Continuous Improvement -->
+                <div class="value-card" [appFadeIn]="400">
+                    <div class="value-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Continuous Improvement</h3>
+                    <span class="value-tag">ALWAYS IMPROVING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DRIVES SECTION (REVOLVING INTERACTIVE GRAPHIC) -->
+    <section class="drives-section">
+        <div class="drives-container">
+            <div class="drives-grid">
+                <!-- Left: content info -->
+                <div class="drives-content" [appFadeIn]="0">
+                    <h2 class="section-title">What Drives Us</h2>
+                    <p class="drives-desc-primary">
+                        Our operational model is built on four interconnected pillars that ensure every inspection is conducted with the highest standards of integrity and technical excellence.
+                    </p>
+                    <p class="drives-desc-secondary">
+                        By centering our brand around Security, Innovation, Reliability, and Customer Success, we create a self-reinforcing cycle of trust and performance that powers some of the world's most critical inspection organizations.
+                    </p>
+                    <button class="btn btn-primary-cta" (click)="navigateToLandingSection(7, 'top')">
+                        Learn More About Our Process
+                    </button>
+                </div>
+
+                <!-- Right: CSS orbit revolve graphics -->
+                <div class="drives-visual-area" [appFadeIn]="200">
+                    <div class="orbit-universe">
+                        <!-- Orbit path border line -->
+                        <div class="orbit-circle-line"></div>
+                        
+                        <!-- Rotating elements wrapper -->
+                        <div class="orbit-system-rotator">
+                            <!-- Security Node (top, offset by 0deg) -->
+                            <div class="orbit-node node-security">
+                                <div class="orbit-node-inner">
+                                    <div class="node-icon-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="node-label">Security</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Customer Success Node (right, offset by 90deg) -->
+                            <div class="orbit-node node-success">
+                                <div class="orbit-node-inner">
+                                    <div class="node-icon-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="node-label">Customer Success</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Reliability Node (bottom, offset by 180deg) -->
+                            <div class="orbit-node node-reliability">
+                                <div class="orbit-node-inner">
+                                    <div class="node-icon-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="node-label">Reliability</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Innovation Node (left, offset by 270deg) -->
+                            <div class="orbit-node node-innovation">
+                                <div class="orbit-node-inner">
+                                    <div class="node-icon-bg">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+                                        </svg>
+                                    </div>
+                                    <span class="node-label">Innovation</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Static center XpressInspect logo badge -->
+                        <div class="orbit-logo-center">
+                            <span class="center-brand-name">XpressInspect</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-cols">
+            <!-- Brand Column -->
+            <div class="footer-col brand-col" [appFadeIn]="0">
+                <div class="footer-logo">
+                    <img class="footer-logo-img" src="assets/logo.png" alt="XpressInspect">
+                </div>
+                <p class="footer-brand-desc">
+                    The modern inspection and compliance management platform built for operations teams that cannot afford to fail an audit.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-icon" href="#" aria-label="LinkedIn">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="Twitter">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="YouTube">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Column -->
+            <div class="footer-col" [appFadeIn]="100">
+                <h4>Product</h4>
+                <ul>
+                    <li (click)="navigateToLandingSection(3, 'workflow-page-container')">Workflow</li>
+                    <li (click)="navigateToLandingSection(6, 'integrations-page-container')" style="cursor: pointer;">Integrations</li>
+                    <li (click)="navigateToLandingSection(4, 'security-page-container')">Security</li>
+                    <li (click)="navigateToLandingSection(2, 'top')">Pricing</li>
+                    <li (click)="navigateToLandingSection(5, 'roadmap-page-container')">Sitemap</li>
+                </ul>
+            </div>
+
+            <!-- Solutions Column -->
+            <div class="footer-col" [appFadeIn]="200">
+                <h4>Resources</h4>
+                <ul>
+                    <li (click)="router.navigate(['/blog'])" style="cursor: pointer;">Blog</li>
+                    <li><a href="https://docs.xpressinspect.com/" target="_blank" style="color: inherit; text-decoration: none;">Documentation</a></li>
+                    <li (click)="router.navigate(['/help-center'])" style="cursor: pointer;">Help Center</li>
+                </ul>
+            </div>
+
+            <!-- Company Column -->
+            <div class="footer-col" [appFadeIn]="300">
+                <h4>Company</h4>
+                <ul>
+                    <li (click)="router.navigate(['/about-us'])" style="cursor: pointer;">About Us</li>
+                    <li (click)="navigateToLandingSection(7, 'top')" style="cursor: pointer;">Contact Us</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-divider"></div>
+
+        <div class="footer-bottom">
+            <span>© 2026 XpressInspect, Inc. All rights reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a (click)="navigateToLandingSection(4, 'security-page-container')" style="cursor: pointer;">Security</a>
+            </div>
+        </div>
+    </div>
+</footer>

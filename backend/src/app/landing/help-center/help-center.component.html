@@ -1,0 +1,351 @@
+<!-- NAVBAR SECTION -->
+<nav class="navbar" [class.nav-hidden]="isHidden">
+    <div class="navbar-logo" (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" style="cursor: pointer;">
+        <img class="navbar-logo-img" src="assets/logo_dark.png" alt="XpressInspect">
+    </div>
+
+    <div class="hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    <ul class="nav-links" [ngClass]="{'active': isMenuOpen}">
+        <li>
+            <a (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" class="nav-item">Home</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(1, 'top'); isMenuOpen = false" class="nav-item">Product</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(2, 'top'); isMenuOpen = false" class="nav-item">Pricing</a>
+        </li>
+        <li class="mobile-actions">
+            <button class="btn btn-login" (click)="router.navigate(['/login']); isMenuOpen = false">Log In</button>
+        </li>
+    </ul>
+    <div class="nav-actions desktop-actions">
+        <button class="btn btn-login" (click)="router.navigate(['/login'])">Log In</button>
+    </div>
+</nav>
+
+<!-- HELP CENTER CONTAINER -->
+<div class="help-center-wrapper">
+    <!-- Top Hero Section -->
+    <div class="help-hero-section" [appFadeIn]="0">
+        <h1 class="help-hero-title">How can we assist you today?</h1>
+        
+        <!-- Search bar -->
+        <div class="search-bar-container">
+            <span class="search-icon-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="search-icon-svg">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </span>
+            <input type="text" [(ngModel)]="searchQuery" placeholder="Search for anything..." class="search-input-field">
+        </div>
+
+        <!-- Quick Tags -->
+        <div class="quick-tags-container">
+            <button *ngFor="let tag of quickTags" 
+                    (click)="selectTag(tag)" 
+                    [class.active]="searchQuery.toLowerCase() === tag.toLowerCase()" 
+                    class="tag-chip-btn">
+                {{ tag }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Popular Topics Section -->
+    <div class="popular-topics-section" [appFadeIn]="100">
+        <h2 class="section-heading-title">Popular topics</h2>
+        
+        <div class="popular-grid">
+            <!-- Card 1: Getting started -->
+            <div class="popular-card card-getting-started" (click)="navigateToBlog(8)">
+                <div class="card-content-left">
+                    <h3>Getting started</h3>
+                    <p>New to XpressInspect? Start here!</p>
+                </div>
+                <div class="card-icon-right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="card-icon-svg icon-pencil">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 2: AI features -->
+            <div class="popular-card card-ai" (click)="navigateToBlog(5)">
+                <div class="card-content-left">
+                    <h3>What is XpressInspect?</h3>
+                    <p>Learn about all XpressInspect features.</p>
+                </div>
+                <div class="card-icon-right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="card-icon-svg icon-face">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Card 3: Comments & Reminders -->
+            <div class="popular-card card-comments" (click)="navigateToBlog(9)">
+                <div class="card-content-left">
+                    <h3>Comments & reminders</h3>
+                    <p>Collaborate with others using comments and reminders.</p>
+                </div>
+                <div class="card-icon-right">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="card-icon-svg icon-chat">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        <circle cx="8" cy="10" r="1"></circle>
+                        <circle cx="12" cy="10" r="1"></circle>
+                        <circle cx="16" cy="10" r="1"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Still need help Section -->
+    <div class="help-support-section" [appFadeIn]="150">
+        <h2 class="support-title">Still need help?</h2>
+        <p class="support-subtitle">Our support team is here for you 24/7 across multiple channels.</p>
+        
+        <div class="support-grid">
+            <!-- Community Forum -->
+            <div class="support-card forum-card">
+                <div class="support-icon-wrapper forum-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="support-svg">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h3>Community Forum</h3>
+                <p>Ask questions and share tips with thousands of other users.</p>
+                <button class="btn btn-outline-support" (click)="router.navigate(['/community'])">Visit Community</button>
+            </div>
+
+            <!-- Raise a Ticket -->
+            <div class="support-card ticket-card">
+                <div class="support-icon-wrapper ticket-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="support-svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <h3>Raise a Ticket</h3>
+                <p>Open a formal request for complex technical issues or account help.</p>
+                <button class="btn btn-solid-support" (click)="openTicketModal()">Raise Ticket</button>
+            </div>
+
+            <!-- Mail Us -->
+            <div class="support-card mail-card">
+                <div class="support-icon-wrapper mail-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="support-svg">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h3>Mail Us</h3>
+                <p>Instant support for quick questions directly from the experts.</p>
+                <a href="mailto:support@xpressinspect.com" class="btn btn-outline-support text-center-btn">Mail Us</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TICKET DIALOG OVERLAY MODAL -->
+<div class="ticket-modal-overlay" *ngIf="isTicketModalOpen" (click)="closeTicketModal()">
+    <div class="ticket-modal-container" (click)="$event.stopPropagation()">
+        <!-- Close Button -->
+        <button class="modal-close-btn" (click)="closeTicketModal()" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <!-- Form Content -->
+        <div class="modal-body-content">
+            <ng-container *ngIf="!ticketSubmitted; else successTicketTemplate">
+                <h2 class="modal-title">Raise a Support Ticket</h2>
+                <p class="modal-subtitle">Provide details about your query and our team will get back to you with a resolution.</p>
+
+                <form #ticketForm="ngForm" (ngSubmit)="submitTicket()">
+                    <div class="form-row-two">
+                        <div class="form-group">
+                            <label for="modal-name">Full Name</label>
+                            <input type="text" id="modal-name" name="name" [(ngModel)]="ticketName" placeholder="Alex Johnson" required #nameInput="ngModel">
+                            <div *ngIf="nameInput.invalid && nameInput.touched" class="error-msg">Name is required</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-email">Business Email</label>
+                            <input type="email" id="modal-email" name="email" [(ngModel)]="ticketEmail" placeholder="alex@company.com" required email #emailInput="ngModel">
+                            <div *ngIf="emailInput.invalid && emailInput.touched" class="error-msg">Valid email is required</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row-two">
+                        <div class="form-group">
+                            <label for="modal-category">Ticket Category</label>
+                            <div class="modal-select-wrapper">
+                                <select id="modal-category" name="category" [(ngModel)]="ticketCategory">
+                                    <option value="Technical Issue">Technical Issue</option>
+                                    <option value="Billing & Account">Billing & Account</option>
+                                    <option value="Feature Request">Feature Request</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="select-arrow-svg">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="modal-subject">Subject / Issue</label>
+                            <input type="text" id="modal-subject" name="subject" [(ngModel)]="ticketSubject" placeholder="Brief summary of the problem" required #subjectInput="ngModel">
+                            <div *ngIf="subjectInput.invalid && subjectInput.touched" class="error-msg">Subject is required</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="modal-desc">Detailed Description</label>
+                        <textarea id="modal-desc" name="description" [(ngModel)]="ticketDescription" placeholder="Please explain the issue or question in detail..." required rows="4" #descInput="ngModel"></textarea>
+                        <div *ngIf="descInput.invalid && descInput.touched" class="error-msg">Description is required</div>
+                    </div>
+
+                    <!-- File attachment -->
+                    <div class="form-group">
+                        <label>Attachment / Photo (Optional)</label>
+                        <div class="file-dropzone-wrapper">
+                            <input type="file" id="modal-file" class="hidden-file-input" (change)="onFileSelected($event)" accept="image/*,application/pdf">
+                            <label for="modal-file" class="dropzone-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span class="upload-text" *ngIf="!ticketFileName">Click to upload or drag files here</span>
+                                <span class="upload-text selected-file-text" *ngIf="ticketFileName">{{ ticketFileName }}</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="modal-action-wrapper">
+                        <button type="button" class="btn-modal-cancel" (click)="closeTicketModal()">Cancel</button>
+                        <button type="submit" class="btn-modal-submit" [disabled]="ticketForm.invalid">Submit Ticket</button>
+                    </div>
+                </form>
+            </ng-container>
+
+            <!-- Success Template -->
+            <ng-template #successTicketTemplate>
+                <div class="ticket-success-wrapper">
+                    <div class="success-icon-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-svg-icon">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Ticket Raised Successfully</h3>
+                    <p>Your support ticket has been submitted to our queue. We will review the details and follow up at <strong class="email-highlight">{{ ticketEmail }}</strong> shortly.</p>
+                    
+                    <div class="ticket-ref-box">
+                        <span class="ref-label">TICKET REFERENCE</span>
+                        <strong class="ref-id">{{ generatedTicketId }}</strong>
+                    </div>
+
+                    <button class="btn btn-modal-done" (click)="closeTicketModal()">Done</button>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-cols">
+            <!-- Brand Column -->
+            <div class="footer-col brand-col" [appFadeIn]="0">
+                <div class="footer-logo">
+                    <img class="footer-logo-img" src="assets/logo.png" alt="XpressInspect">
+                </div>
+                <p class="footer-brand-desc">
+                    The modern inspection and compliance management platform built for operations teams that cannot afford to fail an audit.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-icon" href="#" aria-label="LinkedIn">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="Twitter">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="YouTube">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Column -->
+            <div class="footer-col" [appFadeIn]="100">
+                <h4>Product</h4>
+                <ul>
+                    <li (click)="navigateToLandingSection(3, 'workflow-page-container')">Workflow</li>
+                    <li (click)="navigateToLandingSection(6, 'integrations-page-container')" style="cursor: pointer;">Integrations</li>
+                    <li (click)="navigateToLandingSection(4, 'security-page-container')">Security</li>
+                    <li (click)="navigateToLandingSection(2, 'top')">Pricing</li>
+                    <li (click)="navigateToLandingSection(5, 'roadmap-page-container')">Sitemap</li>
+                </ul>
+            </div>
+
+            <!-- Solutions Column -->
+            <div class="footer-col" [appFadeIn]="200">
+                <h4>Resources</h4>
+                <ul>
+                    <li (click)="navigateToBlog()" style="cursor: pointer;">Blog</li>
+                    <li><a href="https://docs.xpressinspect.com/" target="_blank" style="color: inherit; text-decoration: none;">Documentation</a></li>
+                    <li (click)="router.navigate(['/help-center'])" style="cursor: pointer;">Help Center</li>
+                </ul>
+            </div>
+
+            <!-- Company Column -->
+            <div class="footer-col" [appFadeIn]="300">
+                <h4>Company</h4>
+                <ul>
+                    <li (click)="router.navigate(['/about-us'])" style="cursor: pointer;">About Us</li>
+                    <li (click)="navigateToLandingSection(7, 'top')" style="cursor: pointer;">Contact Us</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-divider"></div>
+
+        <div class="footer-bottom">
+            <span>© 2026 XpressInspect, Inc. All rights reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a (click)="navigateToLandingSection(4, 'security-page-container')" style="cursor: pointer;">Security</a>
+            </div>
+        </div>
+    </div>
+</footer>

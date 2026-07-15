@@ -1,0 +1,560 @@
+<div class="pricing-landing-wrapper">
+  <!-- HEADER -->
+  <div class="pricing-header" [appFadeIn]="0">
+    <span class="section-eyebrow">Transparent Pricing</span>
+    <h1 class="section-title">Flexible Pricing for Every<br>Inspection Business</h1>
+    <p class="subtitle">Start with a free trial, grow as an independent inspector, or scale across multiple organizations with enterprise-grade plans.</p>
+    
+    <div class="header-ctas">
+      <button class="btn btn-blue-fill" (click)="navigateToLogin()">Start Free Trial</button>
+      <button class="btn btn-outline" (click)="navigateToLogin()">Contact Sales</button>
+    </div>
+  </div>
+
+  <!-- FREE TRIAL CARD -->
+  <div class="free-trial-container" [appFadeIn]="100">
+    <div class="free-trial-card">
+      <div class="trial-info">
+        <span class="badge-free-trial">FREE TRIAL</span>
+        <h2>Try XpressInspect Before You Commit</h2>
+        <p>Get full access to all features for 3 months with 25 units included.</p>
+      </div>
+      <div class="trial-details">
+        <ul class="trial-specs">
+          <li>
+            <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>25 Units</span>
+          </li>
+          <li>
+            <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+            <span>2 Templates</span>
+          </li>
+          <li>
+            <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span>1 Product</span>
+          </li>
+          <li>
+            <svg class="spec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>1 User</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-outline" (click)="navigateToLogin()">Sign Up Free</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANS SECTION -->
+  <div class="plans-section" [appFadeIn]="150">
+    <!-- Billing Tab Toggle -->
+    <div class="billing-toggle-container">
+      <div class="billing-toggle">
+        <div class="slider-pill" [class.slide-enterprise]="billingType === 'enterprise'"></div>
+        <button [class.active]="billingType === 'individual'" (click)="setBillingType('individual')">Individual</button>
+        <button [class.active]="billingType === 'enterprise'" (click)="setBillingType('enterprise')">Enterprise</button>
+      </div>
+    </div>
+
+    <!-- Plans Cards for INDIVIDUAL (3 Columns) -->
+    <div class="plans-grid" *ngIf="billingType === 'individual'">
+      <!-- Silver Plan -->
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <div class="plan-type">Silver Plan</div>
+          <div class="plan-price">
+            <span class="price-val">$100</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <div class="plan-sub-price">Paid Annually</div>
+        </div>
+        <ul class="plan-features">
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>900 Units per year</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Up to 4 Products</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>One-time Customization</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$200 / Set of 3 extra reports per product</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-outline" (click)="navigateToLogin()">Select Silver</button>
+      </div>
+
+      <!-- Gold Plan (Highlighted) -->
+      <div class="plan-card highlighted">
+        <div class="most-popular-badge">MOST POPULAR</div>
+        <div class="plan-card-header">
+          <div class="plan-type blue-text">Gold Plan</div>
+          <div class="plan-price">
+            <span class="price-val">$125</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <div class="plan-sub-price">Paid Annually</div>
+        </div>
+        <ul class="plan-features">
+          <li class="bold-feature">
+            <svg class="blue-star" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>1200 Units per year</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Up to 4 Products</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>One-time Customization</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$200 / Set of 3 extra reports per product</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-fill" (click)="navigateToLogin()">Start with Gold</button>
+      </div>
+
+      <!-- Platinum Plan -->
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <div class="plan-type">Platinum Plan</div>
+          <div class="plan-price">
+            <span class="price-val">$150</span>
+            <span class="price-period">/mo</span>
+          </div>
+          <div class="plan-sub-price">Paid Annually</div>
+        </div>
+        <ul class="plan-features">
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>1500 Units per year</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Up to 4 Products</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$1 per additional unit</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>One-time Customization</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$200 / Set of 3 extra reports per product</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-outline" (click)="navigateToLogin()">Go Platinum</button>
+      </div>
+    </div>
+
+    <!-- Plans Cards for ENTERPRISE (4 Columns) -->
+    <div class="plans-grid four-cols" *ngIf="billingType === 'enterprise'">
+      <!-- Enterprise Silver -->
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <div class="plan-type">Enterprise Silver</div>
+          <div class="plan-price">
+            <span class="price-val">$10k</span>
+            <span class="price-period">/yr</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>5 ~ 25 Users</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>10k Units/yr</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Up to 4 Products</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>One time customization</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$200 / Set of 3 extra reports per product</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-outline" (click)="navigateToLogin()">Enquire</button>
+      </div>
+
+      <!-- Enterprise Gold (Highlighted) -->
+      <div class="plan-card highlighted">
+        <div class="most-popular-badge">POPULAR CHOICE</div>
+        <div class="plan-card-header">
+          <div class="plan-type blue-text">Enterprise Gold</div>
+          <div class="plan-price">
+            <span class="price-val">$25k</span>
+            <span class="price-period">/yr</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li class="bold-feature">
+            <svg class="blue-star" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>5 ~ 75 Users</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>30k Units/yr</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Up to 10 Products</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>One time customization</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$200 / Set of 3 extra reports per product</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-fill" (click)="navigateToLogin()">Enquire</button>
+      </div>
+
+      <!-- Enterprise Platinum -->
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <div class="plan-type">Enterprise Platinum</div>
+          <div class="plan-price">
+            <span class="price-val">$35k</span>
+            <span class="price-period">/yr</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>5 ~ 125 Users</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>60k Units/yr</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Up to 20 Products</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>One time customization</span>
+          </li>
+          <li>
+            <svg class="blue-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>$200 / Set of 3 extra reports per product</span>
+          </li>
+        </ul>
+        <button class="btn btn-blue-outline" (click)="navigateToLogin()">Enquire</button>
+      </div>
+
+      <!-- Custom Enterprise Card -->
+      <div class="plan-card custom-blue-card">
+        <div class="plan-card-header">
+          <div class="plan-type text-white-muted">Custom Enterprise</div>
+          <div class="plan-price text-white">
+            <span class="price-val">Contact</span>
+          </div>
+        </div>
+        <ul class="plan-features text-white-features">
+          <li>
+            <svg class="white-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>125+ Users</span>
+          </li>
+          <li>
+            <svg class="white-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>100k+ Units/yr</span>
+          </li>
+          <li>
+            <svg class="white-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>20+ Managed Products</span>
+          </li>
+          <li>
+            <svg class="white-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>3 Customized Reports per product</span>
+          </li>
+          <li>
+            <svg class="white-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Dedicated Deployment</span>
+          </li>
+          <li>
+            <svg class="white-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Priority Support</span>
+          </li>
+        </ul>
+        <button class="btn btn-white-fill" (click)="navigateToLogin()">Talk to Sales</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE COMPARISON TABLE (Only show for Individual mode) -->
+  <div class="comparison-section" *ngIf="billingType === 'individual'" [appFadeIn]="100">
+    <h2>Compare Features</h2>
+    <p class="comparison-subtitle">Deep dive into the specifics of each tier</p>
+
+    <div class="table-container">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th class="align-left">Feature</th>
+            <th>Silver</th>
+            <th class="blue-text">Gold</th>
+            <th>Platinum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="align-left font-semibold">Yearly Units</td>
+            <td>900 Units</td>
+            <td class="font-bold">1,200 Units</td>
+            <td>1,500 Units</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Active Users</td>
+            <td>1 User</td>
+            <td>1 User</td>
+            <td>1 User</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Product Limit</td>
+            <td>Up to 4</td>
+            <td>Up to 4</td>
+            <td>Up to 4</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Customized Reports</td>
+            <td>3 per product</td>
+            <td>3 per product</td>
+            <td>3 per product</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Extra Reports Fee</td>
+            <td>$200 / set of 3</td>
+            <td>$200 / set of 3</td>
+            <td>$200 / set of 3</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Additional Unit Charge</td>
+            <td class="text-muted">—</td>
+            <td class="text-muted">—</td>
+            <td>$1 / unit</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Customization</td>
+            <td>One-Time</td>
+            <td>One-Time</td>
+            <td>One-Time</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FEATURE COMPARISON TABLE (Only show for Enterprise mode) -->
+  <div class="comparison-section" *ngIf="billingType === 'enterprise'" [appFadeIn]="100">
+    <h2>Compare Features</h2>
+    <p class="comparison-subtitle">Deep dive into the specifics of each tier</p>
+
+    <div class="table-container">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th class="align-left">Feature</th>
+            <th>Silver</th>
+            <th class="blue-text">Gold</th>
+            <th>Platinum</th>
+            <th>Custom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="align-left font-semibold">Active Users</td>
+            <td>5 ~ 25 Users</td>
+            <td class="font-bold">5 ~ 75 Users</td>
+            <td>5 ~ 125 Users</td>
+            <td>125+ Users</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Yearly Units</td>
+            <td>10,000 Units</td>
+            <td class="font-bold">30,000 Units</td>
+            <td>60,000 Units</td>
+            <td>100,000+ Units</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Product Limit</td>
+            <td>Up to 4</td>
+            <td>Up to 10</td>
+            <td>Up to 20</td>
+            <td>20+ Products</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Customized Reports</td>
+            <td>3 per product</td>
+            <td>3 per product</td>
+            <td>3 per product</td>
+            <td>3 per product</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Extra Reports Fee</td>
+            <td>$200 / set of 3</td>
+            <td>$200 / set of 3</td>
+            <td>$200 / set of 3</td>
+            <td>Custom Pricing</td>
+          </tr>
+          <tr>
+            <td class="align-left font-semibold">Customization</td>
+            <td>One-Time</td>
+            <td>One-Time</td>
+            <td>One-Time</td>
+            <td>Full Custom</td>
+          </tr>
+          <!-- <tr>
+            <td class="align-left font-semibold">Deployment</td>
+            <td>Shared Cloud</td>
+            <td>Shared Cloud</td>
+            <td>Shared Cloud</td>
+            <td>Dedicated Deployment</td>
+          </tr> -->
+          <tr>
+            <td class="align-left font-semibold">Support</td>
+            <td>Email Support</td>
+            <td>Priority Chat</td>
+            <td>Priority Support</td>
+            <td>Dedicated Manager</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

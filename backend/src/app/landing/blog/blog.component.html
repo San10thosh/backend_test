@@ -1,0 +1,260 @@
+<!-- NAVBAR SECTION -->
+<nav class="navbar" [class.nav-hidden]="isHidden">
+    <div class="navbar-logo" (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" style="cursor: pointer;">
+        <img class="navbar-logo-img" src="assets/logo_dark.png" alt="XpressInspect">
+    </div>
+
+   <div class="hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    <ul class="nav-links" [ngClass]="{'active': isMenuOpen}">
+        <li>
+            <a (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" class="nav-item">Home</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(1, 'top'); isMenuOpen = false" class="nav-item">Product</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(2, 'top'); isMenuOpen = false" class="nav-item">Pricing</a>
+        </li>
+        <li class="mobile-actions">
+            <button class="btn btn-login" (click)="router.navigate(['/login']); isMenuOpen = false">Log In</button>
+        </li>
+    </ul>
+    <div class="nav-actions desktop-actions">
+        <button class="btn btn-login" (click)="router.navigate(['/login'])">Log In</button>
+    </div>
+</nav>
+
+<!-- BLOG CONTAINER -->
+<div class="blog-wrapper">
+    <!-- Blog List & Grid (Hidden when an article is selected) -->
+    <ng-container *ngIf="!selectedBlog">
+        <!-- Eyebrow & Headers matching standard styles -->
+        <div class="roadmap-header-section">
+            <span class="roadmap-eyebrow" [appFadeIn]="0">BLOG</span>
+            <h1 class="roadmap-main-title" [appFadeIn]="100">Insights & Operations Updates</h1>
+            <p class="roadmap-subtitle" [appFadeIn]="150">
+                Stay up to date with the latest compliance guidelines, checklists features, and stories from safety inspectors in the field.
+            </p>
+        </div>
+
+        <!-- Search bar section -->
+        <div class="blog-search-container" [appFadeIn]="200">
+            <div class="search-bar-wrapper">
+                <span class="search-icon-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="search-svg-icon">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+                <input type="text" [(ngModel)]="blogSearchQuery" placeholder="Search articles..." class="blog-search-input">
+            </div>
+        </div>
+
+        <!-- Dark Green Category Pills Bar -->
+        <div class="blog-category-bar" [appFadeIn]="250">
+            <div class="category-pills">
+                <button *ngFor="let cat of blogCategories" 
+                        (click)="selectCategory(cat)" 
+                        [class.active]="selectedBlogCategory === cat" 
+                        class="category-pill-btn">
+                    {{ cat }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Featured Blog Layout -->
+        <div class="featured-blog-section" *ngIf="featuredBlog" [appFadeIn]="300">
+            <div class="featured-card">
+                <div class="featured-card-left">
+                    <span class="featured-badge">Featured Article</span>
+                    <h2 class="featured-title">{{ featuredBlog.title }}</h2>
+                    <p class="featured-desc">{{ featuredBlog.description }}</p>
+                    <a class="read-full-link" style="cursor: pointer;" (click)="selectBlog(featuredBlog)">
+                        <span class="arrow-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="link-arrow-svg">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                        <span>Read full article</span>
+                    </a>
+                </div>
+                <div class="featured-card-right" [innerHTML]="featuredBlog.safeSvg" (click)="selectBlog(featuredBlog)" style="cursor: pointer;"></div>
+            </div>
+        </div>
+
+        <!-- Regular Grid Layout -->
+        <div class="blog-grid-section" [appFadeIn]="350">
+            <div class="blog-grid" *ngIf="filteredBlogs.length > 0; else noBlogsTemplate">
+                <div class="blog-card" *ngFor="let blog of gridBlogs" tabindex="0" (click)="selectBlog(blog)" style="cursor: pointer;">
+                    <div class="blog-card-media" [innerHTML]="blog.safeSvg"></div>
+                    <div class="blog-card-content">
+                        <div class="blog-card-meta">
+                            <span class="blog-card-category">{{ blog.category }}</span>
+                            <span class="blog-card-date">{{ blog.date }}</span>
+                        </div>
+                        <h3 class="blog-card-title">{{ blog.title }}</h3>
+                        <div class="blog-card-author">
+                            <div class="author-avatar">
+                                <span>{{ blog.author.name.charAt(0) }}</span>
+                            </div>
+                            <span class="author-name">{{ blog.author.name }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ng-template #noBlogsTemplate>
+                <div class="no-blogs-found">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="no-blogs-icon">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <h3>No articles found</h3>
+                    <p>We couldn't find any articles matching "{{ blogSearchQuery }}". Try adjusting your keywords or category filters.</p>
+                </div>
+            </ng-template>
+        </div>
+    </ng-container>
+
+    <!-- Detailed Article View (Notion-style) -->
+    <div class="blog-article-detail" *ngIf="selectedBlog" [appFadeIn]="0">
+        <!-- Back Breadcrumb -->
+        <button class="back-to-blogs-btn" (click)="selectBlog(null)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="back-arrow-icon">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back to articles</span>
+        </button>
+
+        <article class="article-container">
+            <!-- Article Header Info -->
+            <div class="article-meta-header">
+                <span class="article-category-badge">{{ selectedBlog.category }}</span>
+                <span class="article-publish-date">{{ selectedBlog.date }}</span>
+            </div>
+            
+            <h1 class="article-title">{{ selectedBlog.title }}</h1>
+
+            <!-- Author info -->
+            <div class="article-author-info">
+                <div class="article-author-avatar">
+                    <span>{{ selectedBlog.author.name.charAt(0) }}</span>
+                </div>
+                <div class="article-author-text">
+                    <span class="author-name-detail">By {{ selectedBlog.author.name }}</span>
+                    <span class="author-label-detail">Compliance Specialist &bull; 4 min read</span>
+                </div>
+            </div>
+
+            <!-- Banner Cover (Notion SVG Thumbnail) -->
+            <div class="article-banner-media" [innerHTML]="selectedBlog.safeSvg"></div>
+
+            <!-- Article Body Content -->
+            <div class="article-body-content" [innerHTML]="selectedBlog.content || '<p>Detailed article content coming soon...</p>'"></div>
+            
+            <!-- Replaced dark cta-box with main styled CTA section -->
+            <section class="cta-section" id="blog-ctaSection">
+                <div class="cta-badge" [appFadeIn]="0">
+                    <span>Setup in under 48 hours - No credit card required</span>
+                </div>
+                <h2 [appFadeIn]="100">Ready to modernize inspections?</h2>
+                <p class="cta-subtitle" [appFadeIn]="150">
+                    Start your free trial and experience faster inspections, better compliance, and
+                    smarter reporting &mdash; in days, not months.
+                </p>
+                <div class="cta-actions" [appFadeIn]="200">
+                    <button class="btn btn-cta-primary" (click)="router.navigate(['/login'])">Get Started Free &rarr;</button>
+                </div>
+                <div class="cta-note" [appFadeIn]="250">
+                    3 Months of free trial &bull; No setup fees &bull; Cancel anytime
+                </div>
+            </section>
+        </article>
+    </div>
+</div>
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-cols">
+            <!-- Brand Column -->
+            <div class="footer-col brand-col" [appFadeIn]="0">
+                <div class="footer-logo">
+                    <img class="footer-logo-img" src="assets/logo.png" alt="XpressInspect">
+                </div>
+                <p class="footer-brand-desc">
+                    The modern inspection and compliance management platform built for operations teams that cannot afford to fail an audit.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-icon" href="#" aria-label="LinkedIn">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="Twitter">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="YouTube">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Column -->
+            <div class="footer-col" [appFadeIn]="100">
+                <h4>Product</h4>
+                <ul>
+                    <li (click)="navigateToLandingSection(3, 'workflow-page-container')">Workflow</li>
+                    <li (click)="navigateToLandingSection(6, 'integrations-page-container')" style="cursor: pointer;">Integrations</li>
+                    <li (click)="navigateToLandingSection(4, 'security-page-container')">Security</li>
+                    <li (click)="navigateToLandingSection(2, 'top')">Pricing</li>
+                    <li (click)="navigateToLandingSection(5, 'roadmap-page-container')">Sitemap</li>
+                </ul>
+            </div>
+
+            <!-- Solutions Column -->
+            <div class="footer-col" [appFadeIn]="200">
+                <h4>Resources</h4>
+                <ul>
+                    <li (click)="router.navigate(['/blog'])" style="cursor: pointer;">Blog</li>
+                    <li><a href="https://docs.xpressinspect.com/" target="_blank" style="color: inherit; text-decoration: none;">Documentation</a></li>
+                    <li (click)="router.navigate(['/help-center'])" style="cursor: pointer;">Help Center</li>
+                </ul>
+            </div>
+
+            <!-- Company Column -->
+            <div class="footer-col" [appFadeIn]="300">
+                <h4>Company</h4>
+                <ul>
+                    <li (click)="router.navigate(['/about-us'])" style="cursor: pointer;">About Us</li>
+                    <li (click)="navigateToLandingSection(7, 'top')" style="cursor: pointer;">Contact Us</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-divider"></div>
+
+        <div class="footer-bottom">
+            <span>© 2026 XpressInspect, Inc. All rights reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a (click)="navigateToLandingSection(4, 'security-page-container')" style="cursor: pointer;">Security</a>
+            </div>
+        </div>
+    </div>
+</footer>

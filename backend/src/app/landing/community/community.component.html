@@ -1,0 +1,363 @@
+<!-- NAVBAR SECTION -->
+<nav class="navbar" [class.nav-hidden]="isHidden">
+    <div class="navbar-logo" (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" style="cursor: pointer;">
+        <img class="navbar-logo-img" src="assets/logo_dark.png" alt="XpressInspect">
+    </div>
+
+    <div class="hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    <ul class="nav-links" [ngClass]="{'active': isMenuOpen}">
+        <li>
+            <a (click)="navigateToLandingSection(0, 'top'); isMenuOpen = false" class="nav-item">Home</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(1, 'top'); isMenuOpen = false" class="nav-item">Product</a>
+        </li>
+        <li>
+            <a (click)="navigateToLandingSection(2, 'top'); isMenuOpen = false" class="nav-item">Pricing</a>
+        </li>
+        <li class="mobile-actions">
+            <button class="btn btn-login" (click)="router.navigate(['/login']); isMenuOpen = false">Log In</button>
+        </li>
+    </ul>
+    <div class="nav-actions desktop-actions">
+        <button class="btn btn-login" (click)="router.navigate(['/login'])">Log In</button>
+    </div>
+</nav>
+
+<!-- COMMUNITY CONTAINER -->
+<div class="community-wrapper">
+    <!-- List / Grid View (Hidden when viewing a detailed thread) -->
+    <ng-container *ngIf="!activeDiscussion">
+        <!-- Forum Main Header -->
+        <div class="forum-header-section">
+            <span class="forum-eyebrow" [appFadeIn]="0">COMMUNITY</span>
+            <h1 class="forum-main-title" [appFadeIn]="100">Explore, Share & Connect with Field Operations Professionals</h1>
+            <p class="forum-subtitle" [appFadeIn]="150">
+                Join the XpressInspect community &mdash; discuss safety guidelines, optimize equipment checklists, get tips from peer safety officers, and stay audit-ready.
+            </p>
+        </div>
+
+        <!-- Search input box + Plus Button panel (Matching the visual structure in image) -->
+        <div class="forum-search-row" [appFadeIn]="200">
+            <div class="forum-search-box-container">
+                <span class="sparkle-icon-wrapper">
+                </span>
+                <input type="text" 
+                       [(ngModel)]="searchQuery" 
+                       placeholder="Search checklist strategies, compliance templates, calibration tips..." 
+                       class="forum-search-input">
+                <span class="search-submit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="search-svg">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+            </div>
+            <!-- Circular Blue Action Plus Button -->
+            <button class="forum-add-btn" (click)="openCreateModal()" title="Ask a new question">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="plus-icon-svg">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Filter Category Pills bar -->
+        <div class="forum-category-bar" [appFadeIn]="250">
+            <div class="category-pills">
+                <button *ngFor="let cat of categories" 
+                        (click)="selectCategory(cat)" 
+                        [class.active]="selectedCategory === cat" 
+                        class="category-pill-btn">
+                    {{ cat }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Discussions Listings Container -->
+        <div class="forum-discussions-panel" [appFadeIn]="300">
+            <div class="panel-header-row">
+                <h2>Featured Discussions</h2>
+                <div class="sort-selector">
+                    <span>Most Recent</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="arrow-down-svg">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="discussions-list-card" *ngIf="filteredDiscussions.length > 0; else emptyForumTemplate">
+                <div class="discussion-item-row" *ngFor="let d of filteredDiscussions" (click)="selectDiscussion(d)"
+                     [class.row-checklists]="d.category === 'Safety Checklists'"
+                     [class.row-compliance]="d.category === 'Compliance & Audits'"
+                     [class.row-calibration]="d.category === 'Device Calibration'"
+                     [class.row-help]="d.category === 'Product Tips & Help'"
+                     [class.row-requests]="d.category === 'Feature Requests'">
+                    <!-- Left: Category, Title and Metadata stats -->
+                    <div class="item-left-content">
+                        <span class="item-category-label" 
+                              [class.cat-checklists]="d.category === 'Safety Checklists'"
+                              [class.cat-compliance]="d.category === 'Compliance & Audits'"
+                              [class.cat-calibration]="d.category === 'Device Calibration'"
+                              [class.cat-help]="d.category === 'Product Tips & Help'"
+                              [class.cat-requests]="d.category === 'Feature Requests'">
+                            {{ d.category }}
+                        </span>
+                        <h3 class="item-title">{{ d.title }}</h3>
+                        <div class="item-meta-footer">
+                            <span class="meta-stat">{{ d.replies.length }} {{ d.replies.length === 1 ? 'reply' : 'replies' }}</span>
+                            <span class="meta-dot">&bull;</span>
+                            <span class="meta-stat">{{ d.views }} views</span>
+                            <span class="meta-dot">&bull;</span>
+                            <span class="meta-stat">Last active {{ d.lastReplyTime }} by {{ d.lastReplyAuthor }}</span>
+                        </div>
+                    </div>
+                    <!-- Right: Responder Avatar stack -->
+                    <div class="item-right-content" *ngIf="d.replies.length > 0 || d.author">
+                        <div class="avatar-stack">
+                            <div class="avatar-circle-stack" *ngFor="let author of getUniqueAuthorsForDiscussion(d); let idx = index" [style.z-index]="10 - idx">
+                                <span>{{ author.replace('@','').charAt(0).toUpperCase() }}</span>
+                            </div>
+                            <div class="avatar-count-badge" *ngIf="getUniqueAuthorsForDiscussion(d).length >= 4 && d.replies.length > 3">
+                                <span>+{{ d.replies.length - 2 }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty result template -->
+            <ng-template #emptyForumTemplate>
+                <div class="empty-forum-found">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <h3>No discussions found</h3>
+                    <p>No questions matched your search query "{{ searchQuery }}". Try posting a new question!</p>
+                </div>
+            </ng-template>
+        </div>
+    </ng-container>
+
+    <!-- Expanded Thread Detailed Page -->
+    <div class="forum-thread-detail" *ngIf="activeDiscussion" [appFadeIn]="0">
+        <!-- Back Breadcrumb -->
+        <button class="back-to-forum-btn" (click)="selectDiscussion(null)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="back-arrow-icon">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Back to discussions</span>
+        </button>
+
+        <div class="thread-container">
+            <!-- Question Content Card -->
+            <div class="question-main-card">
+                <div class="question-header">
+                    <span class="question-category-tag"
+                          [class.cat-checklists]="activeDiscussion.category === 'Safety Checklists'"
+                          [class.cat-compliance]="activeDiscussion.category === 'Compliance & Audits'"
+                          [class.cat-calibration]="activeDiscussion.category === 'Device Calibration'"
+                          [class.cat-help]="activeDiscussion.category === 'Product Tips & Help'"
+                          [class.cat-requests]="activeDiscussion.category === 'Feature Requests'">
+                        {{ activeDiscussion.category }}
+                    </span>
+                    <span class="question-date-label">Posted {{ activeDiscussion.date }}</span>
+                </div>
+                
+                <h1 class="question-title-text">{{ activeDiscussion.title }}</h1>
+                
+                <div class="question-author-bar">
+                    <div class="author-circle-avatar">
+                        <span>{{ activeDiscussion.author.replace('@','').charAt(0).toUpperCase() }}</span>
+                    </div>
+                    <div class="author-details-text">
+                        <span class="author-name-detail">Asked by {{ activeDiscussion.author }}</span>
+                        <span class="author-sub-detail">Compliance Professional &bull; Verified Member</span>
+                    </div>
+                </div>
+
+                <div class="question-body-detail">
+                    <p>{{ activeDiscussion.body }}</p>
+                </div>
+            </div>
+
+            <!-- Replies Listings -->
+            <div class="thread-replies-section">
+                <h3 class="replies-count-title">Replies ({{ activeDiscussion.replies.length }})</h3>
+
+                <div class="replies-timeline-list" *ngIf="activeDiscussion.replies.length > 0; else noRepliesMessage">
+                    <div class="reply-card-row" *ngFor="let reply of activeDiscussion.replies">
+                        <div class="reply-card-left">
+                            <div class="replier-circle-avatar">
+                                <span>{{ reply.avatarLetter }}</span>
+                            </div>
+                        </div>
+                        <div class="reply-card-right">
+                            <div class="reply-header-info">
+                                <strong class="replier-name">{{ reply.author }}</strong>
+                                <span class="reply-date-info">{{ reply.date }}</span>
+                            </div>
+                            <p class="reply-body-text">{{ reply.body }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <ng-template #noRepliesMessage>
+                    <div class="no-replies-found">
+                        <p>No replies yet. Be the first to answer this question!</p>
+                    </div>
+                </ng-template>
+            </div>
+
+            <!-- Quick Reply Editor Box -->
+            <div class="reply-compose-box">
+                <h4>Post a Reply</h4>
+                <div class="compose-form-row">
+                    <div class="input-group">
+                        <label for="replyAuthorInput">Your Name / Handle</label>
+                        <input type="text" id="replyAuthorInput" [(ngModel)]="newReplyAuthor" placeholder="e.g. inspector_john" class="compose-text-input">
+                    </div>
+                </div>
+                <div class="compose-form-row">
+                    <div class="input-group">
+                        <label for="replyBodyInput">Your Comment</label>
+                        <textarea id="replyBodyInput" [(ngModel)]="newReplyBody" placeholder="Type your answer, suggestion, or advice here..." rows="5" class="compose-textarea"></textarea>
+                    </div>
+                </div>
+                <button class="btn btn-submit-reply" (click)="submitReply()">Submit Reply</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CREATE POST OVERLAY MODAL -->
+<div class="modal-overlay" *ngIf="isCreateModalOpen" (click)="closeCreateModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Start a New Discussion</h3>
+            <button class="modal-close-btn" (click)="closeCreateModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="close-svg">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body-form">
+            <div class="modal-form-group">
+                <label for="postAuthor">Your Name / Handle</label>
+                <input type="text" id="postAuthor" [(ngModel)]="newPostAuthor" placeholder="e.g. compliance_coordinator" class="modal-text-input">
+            </div>
+
+            <div class="modal-form-group">
+                <label for="postCategory">Select Category</label>
+                <select id="postCategory" [(ngModel)]="newPostCategory" class="modal-select-input">
+                    <option value="Safety Checklists">Safety Checklists</option>
+                    <option value="Compliance & Audits">Compliance & Audits</option>
+                    <option value="Device Calibration">Device Calibration</option>
+                    <option value="Product Tips & Help">Product Tips & Help</option>
+                    <option value="Feature Requests">Feature Requests</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group">
+                <label for="postTitle">Discussion Title</label>
+                <input type="text" id="postTitle" [(ngModel)]="newPostTitle" placeholder="e.g. Best templates for equipment compliance audits?" class="modal-text-input">
+            </div>
+
+            <div class="modal-form-group">
+                <label for="postBody">Question Details</label>
+                <textarea id="postBody" [(ngModel)]="newPostBody" placeholder="Provide background details, screenshot descriptions, or specific questions related to the audit topic..." rows="5" class="modal-textarea-input"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer-actions">
+            <button class="btn btn-cancel-modal" (click)="closeCreateModal()">Cancel</button>
+            <button class="btn btn-submit-modal" (click)="submitNewPost()">Publish Post</button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-cols">
+            <!-- Brand Column -->
+            <div class="footer-col brand-col" [appFadeIn]="0">
+                <div class="footer-logo">
+                    <img class="footer-logo-img" src="assets/logo.png" alt="XpressInspect">
+                </div>
+                <p class="footer-brand-desc">
+                    The modern inspection and compliance management platform built for operations teams that cannot afford to fail an audit.
+                </p>
+                <div class="footer-socials">
+                    <a class="social-icon" href="#" aria-label="LinkedIn">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="Twitter">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                        </svg>
+                    </a>
+                    <a class="social-icon" href="#" aria-label="YouTube">
+                        <svg class="social-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product Column -->
+            <div class="footer-col" [appFadeIn]="100">
+                <h4>Product</h4>
+                <ul>
+                    <li (click)="navigateToLandingSection(3, 'workflow-page-container')">Workflow</li>
+                    <li (click)="navigateToLandingSection(6, 'integrations-page-container')" style="cursor: pointer;">Integrations</li>
+                    <li (click)="navigateToLandingSection(4, 'security-page-container')">Security</li>
+                    <li (click)="navigateToLandingSection(2, 'top')">Pricing</li>
+                    <li (click)="navigateToLandingSection(5, 'roadmap-page-container')">Sitemap</li>
+                </ul>
+            </div>
+
+            <!-- Solutions Column -->
+            <div class="footer-col" [appFadeIn]="200">
+                <h4>Resources</h4>
+                <ul>
+                    <li (click)="router.navigate(['/blog'])" style="cursor: pointer;">Blog</li>
+                    <li><a href="https://docs.xpressinspect.com/" target="_blank" style="color: inherit; text-decoration: none;">Documentation</a></li>
+                    <li (click)="router.navigate(['/help-center'])" style="pointer-events: auto; cursor: pointer;">Help Center</li>
+                </ul>
+            </div>
+
+            <!-- Company Column -->
+            <div class="footer-col" [appFadeIn]="300">
+                <h4>Company</h4>
+                <ul>
+                    <li (click)="router.navigate(['/about-us'])" style="cursor: pointer;">About Us</li>
+                    <li (click)="navigateToLandingSection(7, 'top')" style="cursor: pointer;">Contact Us</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-divider"></div>
+
+        <div class="footer-bottom">
+            <span>© 2026 XpressInspect, Inc. All rights reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a (click)="navigateToLandingSection(4, 'security-page-container')" style="cursor: pointer;">Security</a>
+            </div>
+        </div>
+    </div>
+</footer>
